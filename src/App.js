@@ -1,71 +1,68 @@
-// App.jsx (Single Page Portfolio - Modern & Professional)
-import { Routes, Route, useLocation } from "react-router-dom";
-import { AnimatePresence } from "framer-motion";
-import { useEffect, useState } from "react";
-import Navbar from "./components/Navbar";
-import Home from "./pages/Home";
-import About from "./pages/About";
+import { Navigate, Route, Routes, useLocation } from "react-router-dom";
+import { MotionConfig } from "framer-motion";
+import { useEffect } from "react";
+import { ThemeProvider } from "./lib/theme";
+import LandingPage from "./pages/LandingPage";
 import Portfolio from "./pages/Portfolio";
 import ProjectDetail from "./pages/ProjectDetail";
-import Contact from "./pages/Contact";
-import AdminLogin from "./pages/AdminLogin";
-import AnimatedBackdrop from "./components/AnimatedBackdrop";
 import Videos from "./pages/Videos";
+import About from "./pages/About";
+import Contact from "./pages/Contact";
+import Admin from "./pages/Admin";
+import { LEGACY_SLUG_MAP } from "./data/projects";
+
+function ScrollToTop() {
+  const { pathname, hash } = useLocation();
+  useEffect(() => {
+    if (hash) {
+      const target = document.querySelector(hash);
+      if (target) {
+        target.scrollIntoView({ behavior: "smooth" });
+        return;
+      }
+    }
+    window.scrollTo({ top: 0, behavior: "auto" });
+  }, [pathname, hash]);
+  return null;
+}
 
 export default function App() {
   const location = useLocation();
-  const [theme, setTheme] = useState(() => {
-    try {
-      const stored = localStorage.getItem("theme");
-      if (stored) return stored;
-    } catch (e) {}
-    // default to system preference
-    if (typeof window !== "undefined" && window.matchMedia) {
-      return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
-    }
-    return "dark";
-  });
 
   useEffect(() => {
-    try {
-      localStorage.setItem("theme", theme);
-    } catch (e) {}
-
-    const root = document.documentElement;
-    if (theme === "dark") {
-      root.classList.add("dark");
-    } else {
-      root.classList.remove("dark");
-    }
-  }, [theme]);
+    const p = location.pathname;
+    if (p.startsWith("/admin")) document.title = "Studio Admin | Hirut Habtewold";
+    else if (p.startsWith("/portfolio/")) document.title = "Project Study | Hirut Habtewold";
+    else if (p === "/portfolio") document.title = "Project Archive | Hirut Habtewold";
+    else if (p === "/studio" || p === "/videos") document.title = "3D & Motion Studio | Hirut Habtewold";
+    else if (p === "/about") document.title = "About | Hirut Habtewold";
+    else if (p === "/contact") document.title = "Contact | Hirut Habtewold";
+    else document.title = "Hirut Habtewold | Architecture Portfolio";
+  }, [location.pathname]);
 
   return (
-    <div className="relative min-h-screen bg-white text-slate-900 dark:bg-slate-950 dark:text-slate-50">
-      <AnimatedBackdrop />
-
-      <div className="relative z-10 flex min-h-screen flex-col">
-        <Navbar theme={theme} setTheme={setTheme} />
-
-        <main className="mx-auto w-full max-w-6xl flex-1 px-4 pb-16 pt-10 md:px-8">
-          <AnimatePresence mode="wait">
-            <Routes location={location} key={location.pathname}>
-              <Route path="/" element={<Home />} />
-              <Route path="/about" element={<About />} />
-              <Route path="/portfolio" element={<Portfolio />} />
-              <Route path="/portfolio/:slug" element={<ProjectDetail />} />
-              <Route path="/contact" element={<Contact />} />
-              <Route path="/videos" element={<Videos />} />
-              <Route path="/admin/login" element={<AdminLogin />} />
-            </Routes>
-          </AnimatePresence>
-        </main>
-        
-
-        <footer className="border-t border-slate-200/10 dark:border-white/10 py-8 text-center text-sm text-slate-600 dark:text-slate-400">
-          © {new Date().getFullYear()} Hirut Habtewold. Built with React, Tailwind,
-          and care.
-        </footer>
-      </div>
-    </div>
+    <ThemeProvider>
+      <MotionConfig reducedMotion="user">
+        <ScrollToTop />
+        <Routes>
+          <Route path="/" element={<LandingPage />} />
+          <Route path="/portfolio" element={<Portfolio />} />
+          {Object.entries(LEGACY_SLUG_MAP).map(([legacySlug, target]) => (
+            <Route
+              key={legacySlug}
+              path={`/portfolio/${legacySlug}`}
+              element={<Navigate to={target} replace />}
+            />
+          ))}
+          <Route path="/portfolio/:slug" element={<ProjectDetail />} />
+          <Route path="/studio" element={<Videos />} />
+          <Route path="/videos" element={<Navigate to="/studio" replace />} />
+          <Route path="/about" element={<About />} />
+          <Route path="/contact" element={<Contact />} />
+          <Route path="/admin/login" element={<Admin />} />
+          <Route path="*" element={<Navigate to="/" replace />} />
+        </Routes>
+      </MotionConfig>
+    </ThemeProvider>
   );
 }

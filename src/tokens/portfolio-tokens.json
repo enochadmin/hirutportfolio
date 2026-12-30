@@ -1,0 +1,153 @@
+{
+  "$schema": "https://design-tokens.github.io/community-group/format/",
+  "$description": "Architectural portfolio token system for Hirut Habtewold: Limestone (light) and Basalt (dark) with Burnished Bronze accent. All semantic pairs verified against WCAG 2.2 AA (4.5:1 text, 3:1 UI).",
+  "primitive": {
+    "limestone": {
+      "50":  { "$type": "color", "$value": "#FCFBFA" },
+      "100": { "$type": "color", "$value": "#F9F8F5" },
+      "200": { "$type": "color", "$value": "#F2F0EC" },
+      "300": { "$type": "color", "$value": "#E6E3DD" },
+      "400": { "$type": "color", "$value": "#D2CEC6" },
+      "500": { "$type": "color", "$value": "#938E85" },
+      "600": { "$type": "color", "$value": "#606467" },
+      "700": { "$type": "color", "$value": "#4A4E50" },
+      "800": { "$type": "color", "$value": "#2A2D30" },
+      "900": { "$type": "color", "$value": "#181A1B" }
+    },
+    "basalt": {
+      "100": { "$type": "color", "$value": "#F0EDE8" },
+      "200": { "$type": "color", "$value": "#D4CFC7" },
+      "300": { "$type": "color", "$value": "#B5AFA6" },
+      "400": { "$type": "color", "$value": "#938E85" },
+      "500": { "$type": "color", "$value": "#848078" },
+      "600": { "$type": "color", "$value": "#55595C" },
+      "700": { "$type": "color", "$value": "#2A2E33" },
+      "800": { "$type": "color", "$value": "#212529" },
+      "900": { "$type": "color", "$value": "#191C1F" },
+      "950": { "$type": "color", "$value": "#121416" },
+      "990": { "$type": "color", "$value": "#0C0E10" }
+    },
+    "bronze": {
+      "200": { "$type": "color", "$value": "#E8B78E" },
+      "300": { "$type": "color", "$value": "#E0A375" },
+      "400": { "$type": "color", "$value": "#CF8B5A" },
+      "600": { "$type": "color", "$value": "#7A3E20" },
+      "700": { "$type": "color", "$value": "#633118" },
+      "800": { "$type": "color", "$value": "#4D2612" }
+    },
+    "crimson": {
+      "100": { "$type": "color", "$value": "#FBF1F1" },
+      "200": { "$type": "color", "$value": "#E9BFBF" },
+      "300": { "$type": "color", "$value": "#F29B9B" },
+      "400": { "$type": "color", "$value": "#E57A7A" },
+      "600": { "$type": "color", "$value": "#A12626" },
+      "700": { "$type": "color", "$value": "#871D1D" },
+      "800": { "$type": "color", "$value": "#8F1D1D" },
+      "950": { "$type": "color", "$value": "#281515" }
+    },
+    "moss": {
+      "100": { "$type": "color", "$value": "#EDF7F1" },
+      "300": { "$type": "color", "$value": "#8DD6A9" },
+      "800": { "$type": "color", "$value": "#1C5B36" },
+      "950": { "$type": "color", "$value": "#14241B" }
+    },
+    "ochre": {
+      "100": { "$type": "color", "$value": "#FBF5E8" },
+      "300": { "$type": "color", "$value": "#ECC27A" },
+      "800": { "$type": "color", "$value": "#7C4B0A" },
+      "950": { "$type": "color", "$value": "#241D11" }
+    },
+    "slate": {
+      "100": { "$type": "color", "$value": "#EEF4F9" },
+      "300": { "$type": "color", "$value": "#8BC2E8" },
+      "800": { "$type": "color", "$value": "#1F4B6E" },
+      "950": { "$type": "color", "$value": "#13202A" }
+    },
+    "ivory": { "$type": "color", "$value": "#FAF8F5" },
+    "obsidian": { "$type": "color", "$value": "#17191B" }
+  },
+  "semantic": {
+    "action": {
+      "primary":           { "$type": "color", "$value": "{primitive.bronze.600}" },
+      "primary-hover":     { "$type": "color", "$value": "{primitive.bronze.700}" },
+      "primary-active":    { "$type": "color", "$value": "{primitive.bronze.800}" },
+      "secondary":         { "$type": "color", "$value": "{primitive.limestone.300}" },
+      "secondary-hover":   { "$type": "color", "$value": "{primitive.limestone.400}" },
+      "destructive":       { "$type": "color", "$value": "{primitive.crimson.600}" },
+      "destructive-hover": { "$type": "color", "$value": "{primitive.crimson.700}" }
+    },
+    "text": {
+      "primary":     { "$type": "color", "$value": "{primitive.limestone.900}" },
+      "secondary":   { "$type": "color", "$value": "{primitive.limestone.700}" },
+      "tertiary":    { "$type": "color", "$value": "{primitive.limestone.600}" },
+      "on-action":   { "$type": "color", "$value": "{primitive.ivory}" },
+      "link":        { "$type": "color", "$value": "{primitive.bronze.600}" },
+      "link-hover":  { "$type": "color", "$value": "{primitive.bronze.800}" }
+    },
+    "surface": {
+      "page":    { "$type": "color", "$value": "{primitive.limestone.200}" },
+      "card":    { "$type": "color", "$value": "{primitive.limestone.100}" },
+      "raised":  { "$type": "color", "$value": "{primitive.limestone.50}" },
+      "sunken":  { "$type": "color", "$value": "{primitive.limestone.300}" },
+      "inverse": { "$type": "color", "$value": "{primitive.obsidian}" }
+    },
+    "border": {
+      "default": { "$type": "color", "$value": "{primitive.limestone.400}" },
+      "strong":  { "$type": "color", "$value": "{primitive.limestone.600}" },
+      "focus":   { "$type": "color", "$value": "{primitive.bronze.600}" },
+      "error":   { "$type": "color", "$value": "{primitive.crimson.600}" }
+    },
+    "feedback": {
+      "success-bg":   { "$type": "color", "$value": "{primitive.moss.100}" },
+      "success-text": { "$type": "color", "$value": "{primitive.moss.800}" },
+      "warning-bg":   { "$type": "color", "$value": "{primitive.ochre.100}" },
+      "warning-text": { "$type": "color", "$value": "{primitive.ochre.800}" },
+      "error-bg":     { "$type": "color", "$value": "{primitive.crimson.100}" },
+      "error-text":   { "$type": "color", "$value": "{primitive.crimson.800}" },
+      "info-bg":      { "$type": "color", "$value": "{primitive.slate.100}" },
+      "info-text":    { "$type": "color", "$value": "{primitive.slate.800}" }
+    }
+  },
+  "dark": {
+    "action": {
+      "primary":           { "$type": "color", "$value": "{primitive.bronze.400}" },
+      "primary-hover":     { "$type": "color", "$value": "{primitive.bronze.300}" },
+      "primary-active":    { "$type": "color", "$value": "{primitive.bronze.200}" },
+      "secondary":         { "$type": "color", "$value": "{primitive.basalt.800}" },
+      "secondary-hover":   { "$type": "color", "$value": "{primitive.basalt.700}" },
+      "destructive":       { "$type": "color", "$value": "{primitive.crimson.400}" },
+      "destructive-hover": { "$type": "color", "$value": "{primitive.crimson.300}" }
+    },
+    "text": {
+      "primary":    { "$type": "color", "$value": "{primitive.basalt.100}" },
+      "secondary":  { "$type": "color", "$value": "{primitive.basalt.300}" },
+      "tertiary":   { "$type": "color", "$value": "{primitive.basalt.400}" },
+      "on-action":  { "$type": "color", "$value": "{primitive.basalt.950}" },
+      "link":       { "$type": "color", "$value": "{primitive.bronze.300}" },
+      "link-hover": { "$type": "color", "$value": "{primitive.bronze.200}" }
+    },
+    "surface": {
+      "page":    { "$type": "color", "$value": "{primitive.basalt.950}" },
+      "card":    { "$type": "color", "$value": "{primitive.basalt.900}" },
+      "raised":  { "$type": "color", "$value": "{primitive.basalt.800}" },
+      "sunken":  { "$type": "color", "$value": "{primitive.basalt.990}" },
+      "inverse": { "$type": "color", "$value": "{primitive.basalt.800}" }
+    },
+    "border": {
+      "default": { "$type": "color", "$value": "{primitive.basalt.700}" },
+      "strong":  { "$type": "color", "$value": "{primitive.basalt.500}" },
+      "focus":   { "$type": "color", "$value": "{primitive.bronze.300}" },
+      "error":   { "$type": "color", "$value": "{primitive.crimson.400}" }
+    },
+    "feedback": {
+      "success-bg":   { "$type": "color", "$value": "{primitive.moss.950}" },
+      "success-text": { "$type": "color", "$value": "{primitive.moss.300}" },
+      "warning-bg":   { "$type": "color", "$value": "{primitive.ochre.950}" },
+      "warning-text": { "$type": "color", "$value": "{primitive.ochre.300}" },
+      "error-bg":     { "$type": "color", "$value": "{primitive.crimson.950}" },
+      "error-text":   { "$type": "color", "$value": "{primitive.crimson.300}" },
+      "info-bg":      { "$type": "color", "$value": "{primitive.slate.950}" },
+      "info-text":    { "$type": "color", "$value": "{primitive.slate.300}" }
+    }
+  }
+}

@@ -1,87 +1,164 @@
-import { motion } from "framer-motion";
+import { Link } from "react-router-dom";
+import { ArrowRight, Building2, Compass, Paintbrush, Trees } from "lucide-react";
+import SiteShell from "../components/SiteShell";
+import WordReveal from "../components/WordReveal";
+import { PROCESS_STAGES } from "../data/projects";
+import { image16, image17, image18, portraitImage } from "../assets/images";
 
-const timeline = [
+const DISCIPLINES = [
   {
-    title: "Lead SAP & Automation Architect",
-    company: "Blue Ridge Consulting",
-    period: "2022 — Present",
-    detail:
-      "Owning S/4HANA rollouts and building bespoke workflow apps that extend SAP into customer experiences.",
+    icon: Building2,
+    title: "Residential & Mixed-Use",
+    detail: "Low-rise villas, G+2 apartments, and G+4 to G+5 urban corner buildings uniting retail storefronts with quiet living bays.",
   },
   {
-    title: "Senior Full-Stack Engineer",
-    company: "Flux Systems",
-    period: "2018 — 2022",
-    detail:
-      "Delivered ERP, HRIS, and OKR platforms used by 15k+ employees, focusing on composable UI systems.",
+    icon: Compass,
+    title: "Sacred & Civic Landmarks",
+    detail: "Sanctuary massing, stepped stone plinths, domed silhouettes, and carved elevation relief honoring tradition with contemporary poise.",
   },
   {
-    title: "Digital Product Strategist",
-    company: "Freelance",
-    period: "2015 — 2018",
-    detail:
-      "Created interactive portfolios and visual identities for artists and agencies while mastering motion design.",
+    icon: Paintbrush,
+    title: "Hospitality & Retail Interiors",
+    detail: "Acoustic timber slats, curved illuminated display islands, circulation studies, and bespoke surface murals crafted by hand.",
   },
-];
-
-const pillars = [
-  { heading: "Experience Design", text: "Immersive storytelling, art direction, motion and spatial UI." },
-  { heading: "Enterprise Stack", text: "SAP S/4HANA, SuccessFactors, Workflow automation, integrations." },
-  { heading: "Custom Builds", text: "React, Node, Laravel, serverless functions, modern DevOps tooling." },
+  {
+    icon: Trees,
+    title: "Courtyard & Public Realm",
+    detail: "Planted terraces, brick seating pockets, and laser-cut steel portal arches that extend architecture into the open air.",
+  },
 ];
 
 export default function About() {
   return (
-    <div className="space-y-10">
-      <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}>
-        <p className="text-xs uppercase tracking-[0.4em] text-slate-400">About</p>
-        <h2 className="mt-3 text-4xl font-semibold text-slate-900 md:text-5xl dark:text-white">
-          I bridge enterprise systems with artistic presentation.
-        </h2>
-        <p className="mt-6 text-lg leading-relaxed text-slate-300">
-          From SAP core modules to bespoke front-end experiences, I architect cohesive journeys that help
-          leadership teams see their data, teams, and impact in living color. Every project blends rigorous
-          systems thinking with emotive storytelling.
-        </p>
-      </motion.div>
-
-      <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, amount: 0.4 }}
-  className="grid gap-6 rounded-3xl border border-slate-200/10 bg-white/5 p-6 md:grid-cols-3 dark:border-white/10 dark:bg-slate-900/40"
-      >
-        {pillars.map((pillar) => (
-            <div key={pillar.heading} className="space-y-2">
-            <p className="text-sm uppercase tracking-[0.3em] text-blue-200">{pillar.heading}</p>
-            <p className="text-slate-700 dark:text-slate-200">{pillar.text}</p>
+    <SiteShell>
+      <section className="subpage-hero" aria-labelledby="about-title">
+        <div className="section-container">
+          <div className="subpage-hero-grid">
+            <div>
+              <p className="eyebrow">Practice profile</p>
+              <h1 id="about-title" className="subpage-title">
+                Design rooted in <em>people and craft.</em>
+              </h1>
+            </div>
+            <p className="body-measure">
+              Hirut Habtewold is an independent architect working across residential, sacred,
+              commercial interior, and public landscape projects, balancing structural clarity with
+              hands-on material craft.
+            </p>
           </div>
-        ))}
-      </motion.div>
-
-      <div className="space-y-6">
-        <p className="text-sm uppercase tracking-[0.4em] text-slate-400">Path</p>
-        <div className="space-y-4">
-          {timeline.map((item) => (
-            <motion.div
-              key={item.title}
-              initial={{ opacity: 0, x: -20 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true, amount: 0.4 }}
-              className="rounded-3xl border border-slate-200/10 bg-white/5 p-6 dark:border-white/10 dark:bg-slate-900/40"
-            >
-              <div className="flex flex-wrap items-center justify-between gap-3">
-                <div>
-                  <p className="text-lg font-semibold text-slate-900 dark:text-white">{item.title}</p>
-                  <p className="text-sm text-slate-400">{item.company}</p>
-                </div>
-                <span className="text-xs uppercase tracking-[0.3em] text-slate-500">{item.period}</span>
-              </div>
-              <p className="mt-4 text-slate-300">{item.detail}</p>
-            </motion.div>
-          ))}
         </div>
-      </div>
-    </div>
+      </section>
+
+      <section className="approach-band">
+        <div className="section-container approach-grid">
+          <div className="approach-portrait-col">
+            <figure className="draft-portrait-frame">
+              <span className="draft-corner tl" aria-hidden="true" />
+              <span className="draft-corner tr" aria-hidden="true" />
+              <span className="draft-corner bl" aria-hidden="true" />
+              <span className="draft-corner br" aria-hidden="true" />
+              <img src={portraitImage} alt="Portrait of architect Hirut Habtewold" />
+              <figcaption className="draft-portrait-cap">
+                <strong>Hirut Habtewold</strong>
+                <span className="mono-tag">Independent Architect</span>
+              </figcaption>
+            </figure>
+          </div>
+
+          <div className="approach-content-col">
+            <p className="eyebrow">Manifesto</p>
+            <WordReveal text="Every drawing is a promise to the people who will walk through the door, pause under the canopy, and share light inside a room." />
+
+            <div className="discipline-list">
+              {DISCIPLINES.map((item) => {
+                const Icon = item.icon;
+                return (
+                  <div key={item.title} className="discipline-row">
+                    <span className="discipline-icon" aria-hidden="true">
+                      <Icon size={20} />
+                    </span>
+                    <div>
+                      <h3>{item.title}</h3>
+                      <p>{item.detail}</p>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="studio-craft-band" aria-labelledby="craft-title">
+        <div className="section-container">
+          <div className="section-header-split">
+            <div>
+              <p className="eyebrow">Hands-on surface work</p>
+              <h2 id="craft-title" className="section-title">
+                Beyond the screen.
+              </h2>
+            </div>
+            <p className="body-measure">
+              Spatial work continues directly on site. Alongside architectural modeling and
+              detailing, custom hand-painted murals bring human scale and texture to hospitality
+              walls.
+            </p>
+          </div>
+
+          <div className="craft-triptych">
+            <figure className="craft-plate is-wide">
+              <img src={image17} alt="Hirut painting a botanical coffee mural on an interior wall" loading="lazy" />
+              <figcaption>
+                <span className="mono-tag">CRAFT-01</span>
+                <span>Botanical wall mural in progress</span>
+              </figcaption>
+            </figure>
+            <figure className="craft-plate">
+              <img src={image16} alt="Hirut painting a culinary wall mural" loading="lazy" />
+              <figcaption>
+                <span className="mono-tag">CRAFT-02</span>
+                <span>Feature wall illustration</span>
+              </figcaption>
+            </figure>
+            <figure className="craft-plate">
+              <img src={image18} alt="Finished coffee mural above interior wainscoting" loading="lazy" />
+              <figcaption>
+                <span className="mono-tag">CRAFT-03</span>
+                <span>Completed cafe mural finish</span>
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <section className="approach-band" aria-labelledby="method-title">
+        <div className="section-container">
+          <div className="section-header-split">
+            <div>
+              <p className="eyebrow">Working method</p>
+              <h2 id="method-title" className="section-title">
+                From first sketch to detail.
+              </h2>
+            </div>
+            <Link to="/contact" className="btn btn-primary">
+              <span>Discuss a brief</span>
+              <ArrowRight size={16} aria-hidden="true" />
+            </Link>
+          </div>
+          <div className="process-schedule" role="list">
+            {PROCESS_STAGES.map((stage) => (
+              <div key={stage.index} className="process-row" role="listitem">
+                <span className="mono-tag process-idx">{stage.index}</span>
+                <div className="process-main">
+                  <h3>{stage.title}</h3>
+                  <p>{stage.summary}</p>
+                </div>
+                <span className="mono-tag process-out">{stage.deliverable}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+    </SiteShell>
   );
 }

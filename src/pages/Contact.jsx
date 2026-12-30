@@ -1,78 +1,260 @@
-import { motion } from "framer-motion";
-import { Mail, Phone, MapPin } from "lucide-react";
+import { useState } from "react";
+import { AlertCircle, ArrowUpRight, CheckCircle2, Mail, MapPin, Phone, Send } from "lucide-react";
+import SiteShell from "../components/SiteShell";
+import CustomSelect from "../components/CustomSelect";
 
-const channels = [
-  { icon: Mail, label: "Email", value: "henok@example.com", href: "mailto:henok@example.com" },
-  { icon: Phone, label: "Phone", value: "+1 (234) 567-890", href: "tel:+1234567890" },
-  { icon: MapPin, label: "Based in", value: "Addis Ababa → Remote", href: "#" },
+const email = process.env.REACT_APP_CONTACT_EMAIL || "";
+const phone = process.env.REACT_APP_CONTACT_PHONE || "+251920938535";
+const locationLabel = process.env.REACT_APP_CONTACT_LOCATION || "";
+
+const TYPOLOGIES = [
+  { value: "residential", label: "Residential villa or apartment (G+1 to G+4)" },
+  { value: "mixed-use", label: "Mixed-use or commercial building" },
+  { value: "sacred", label: "Sacred or community landmark" },
+  { value: "interior", label: "Hospitality or retail interior" },
+  { value: "landscape", label: "Courtyard landscape or wall mural" },
+];
+
+const TIMELINES = [
+  { value: "immediate", label: "Ready to begin within 1 month" },
+  { value: "quarter", label: "Planning for the next 2 to 3 months" },
+  { value: "exploring", label: "Early concept exploration" },
 ];
 
 export default function Contact() {
+  const [form, setForm] = useState({
+    name: "",
+    senderEmail: "",
+    typology: "residential",
+    timeline: "quarter",
+    message: "",
+  });
+  const [errors, setErrors] = useState({});
+  const [status, setStatus] = useState(null);
+
+  const channels = [
+    { icon: Phone, label: "Phone / Direct line", value: phone, href: `tel:${phone.replace(/[^+\d]/g, "")}` },
+    email && { icon: Mail, label: "Email", value: email, href: `mailto:${email}` },
+    locationLabel && { icon: MapPin, label: "Based in", value: locationLabel },
+  ].filter(Boolean);
+
+  const validate = () => {
+    const next = {};
+    if (!form.name.trim()) next.name = "Please enter your name.";
+    if (!form.senderEmail.trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.senderEmail)) {
+      next.senderEmail = "Enter a valid email address so we can reply.";
+    }
+    if (form.message.trim().length < 15) {
+      next.message = "Share a short note about your site or goals (at least 15 characters).";
+    }
+    setErrors(next);
+    return Object.keys(next).length === 0;
+  };
+
+  const handleSubmit = (event) => {
+    event.preventDefault();
+    if (!validate()) {
+      setStatus({ type: "error", message: "Please review the highlighted fields before sending." });
+      return;
+    }
+
+    const typeLabel = TYPOLOGIES.find((t) => t.value === form.typology)?.label || form.typology;
+    const timeLabel = TIMELINES.find((t) => t.value === form.timeline)?.label || form.timeline;
+    const subject = `Architecture brief from ${form.name.trim()}`;
+    const body = [
+      `Name: ${form.name.trim()}`,
+      `Email: ${form.senderEmail.trim()}`,
+      `Project type: ${typeLabel}`,
+      `Timeline: ${timeLabel}`,
+      "",
+      form.message.trim(),
+    ].join("\n");
+
+    if (!email) {
+      setStatus({
+        type: "info",
+        message: `Email delivery is not configured on this build yet. Call ${phone} directly to discuss your brief.`,
+      });
+      return;
+    }
+
+    window.location.href = `mailto:${email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    setStatus({
+      type: "success",
+      message: "Your email app should now be open with the prepared project brief.",
+    });
+  };
+
   return (
-    <div className="grid gap-10 md:grid-cols-2">
-      <div className="space-y-6">
-        <div>
-          <p className="text-xs uppercase tracking-[0.4em] text-slate-400">Contact</p>
-          <h2 className="mt-2 text-4xl font-semibold text-slate-900 dark:text-white">Let's build something visionary.</h2>
-          <p className="mt-4 text-slate-300">
-            Send a note about portfolio collaborations, SAP engagements, or live installation concepts. I typically
-            reply within two business days.
-          </p>
+    <SiteShell>
+      <section className="subpage-hero" aria-labelledby="contact-page-title">
+        <div className="section-container">
+          <div className="subpage-hero-grid">
+            <div>
+              <p className="eyebrow">Commission inquiry</p>
+              <h1 id="contact-page-title" className="subpage-title">
+                Start a <em>conversation.</em>
+              </h1>
+            </div>
+            <p className="body-measure">
+              Share the basics of your site, program, and timeline. For urgent site visits or quick
+              consultations, reach out directly by phone.
+            </p>
+          </div>
         </div>
+      </section>
 
-        <div className="space-y-4">
-          {channels.map(({ icon: Icon, label, value, href }) => (
-            <a
-              key={label}
-              href={href}
-              className="flex items-center gap-4 rounded-2xl border border-slate-200/10 bg-white/5 px-5 py-4 transition hover:translate-x-1 dark:border-white/10 dark:bg-slate-900/40"
-            >
-              <span className="rounded-2xl bg-white/10 p-3">
-                <Icon className="h-5 w-5 text-blue-200" />
-              </span>
-              <div>
-                <p className="text-xs uppercase tracking-[0.3em] text-slate-400">{label}</p>
-                <p className="text-lg text-slate-900 dark:text-white">{value}</p>
+      <section className="contact-page-band">
+        <div className="section-container contact-page-grid">
+          <div className="contact-channels-col">
+            <p className="mono-tag">Direct channels</p>
+            <div className="channel-list">
+              {channels.map(({ icon: Icon, label, value, href }) => {
+                const body = (
+                  <>
+                    <span className="channel-icon" aria-hidden="true">
+                      <Icon size={20} />
+                    </span>
+                    <span className="channel-text">
+                      <span className="mono-tag">{label}</span>
+                      <strong>{value}</strong>
+                    </span>
+                    {href && <ArrowUpRight size={18} aria-hidden="true" className="channel-arrow" />}
+                  </>
+                );
+                return href ? (
+                  <a key={label} href={href} className="channel-card">
+                    {body}
+                  </a>
+                ) : (
+                  <div key={label} className="channel-card">
+                    {body}
+                  </div>
+                );
+              })}
+            </div>
+
+            {!email && (
+              <div className="status-banner is-info" role="note">
+                <AlertCircle size={18} aria-hidden="true" />
+                <p>
+                  This deployment accepts direct phone inquiries at {phone}. Set{" "}
+                  <code>REACT_APP_CONTACT_EMAIL</code> to enable email app handoff.
+                </p>
               </div>
-            </a>
-          ))}
-        </div>
-      </div>
+            )}
+          </div>
 
-      <motion.form
-        initial={{ opacity: 0, y: 30 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
-        className="rounded-[2rem] border border-slate-200/10 bg-white/5 p-6 shadow-2xl shadow-blue-900/30 dark:border-white/10 dark:bg-slate-900/40"
-      >
-        <div className="grid gap-4 md:grid-cols-2">
-            <label className="space-y-2 text-sm text-slate-300">
-            Name
-            <input className="w-full rounded-2xl border border-slate-300/20 bg-transparent px-4 py-3 text-slate-900 dark:border-white/20 dark:text-white focus:border-blue-400 focus:outline-none" />
-          </label>
-          <label className="space-y-2 text-sm text-slate-300">
-            Company
-            <input className="w-full rounded-2xl border border-slate-300/20 bg-transparent px-4 py-3 text-slate-900 dark:border-white/20 dark:text-white focus:border-blue-400 focus:outline-none" />
-          </label>
+          <form className="brief-form" onSubmit={handleSubmit} noValidate>
+            <div className="form-grid-two">
+              <div className="field-group">
+                <label className="field-label" htmlFor="brief-name">Full name</label>
+                <input
+                  id="brief-name"
+                  name="name"
+                  type="text"
+                  autoComplete="name"
+                  value={form.name}
+                  aria-invalid={errors.name ? "true" : undefined}
+                  aria-describedby={errors.name ? "brief-name-error" : undefined}
+                  className={`field-input${errors.name ? " is-error" : ""}`}
+                  placeholder="Your name"
+                  onChange={(event) => {
+                    setForm((f) => ({ ...f, name: event.target.value }));
+                    if (errors.name) setErrors((e) => ({ ...e, name: "" }));
+                  }}
+                />
+                {errors.name && (
+                  <p id="brief-name-error" className="field-error" role="alert">
+                    {errors.name}
+                  </p>
+                )}
+              </div>
+
+              <div className="field-group">
+                <label className="field-label" htmlFor="brief-email">Email address</label>
+                <input
+                  id="brief-email"
+                  name="senderEmail"
+                  type="email"
+                  autoComplete="email"
+                  value={form.senderEmail}
+                  aria-invalid={errors.senderEmail ? "true" : undefined}
+                  aria-describedby={errors.senderEmail ? "brief-email-error" : undefined}
+                  className={`field-input${errors.senderEmail ? " is-error" : ""}`}
+                  placeholder="you@example.com"
+                  onChange={(event) => {
+                    setForm((f) => ({ ...f, senderEmail: event.target.value }));
+                    if (errors.senderEmail) setErrors((e) => ({ ...e, senderEmail: "" }));
+                  }}
+                />
+                {errors.senderEmail && (
+                  <p id="brief-email-error" className="field-error" role="alert">
+                    {errors.senderEmail}
+                  </p>
+                )}
+              </div>
+            </div>
+
+            <div className="form-grid-two">
+              <CustomSelect
+                label="Project typology"
+                value={form.typology}
+                options={TYPOLOGIES}
+                onChange={(val) => setForm((f) => ({ ...f, typology: val }))}
+              />
+              <CustomSelect
+                label="Target timeline"
+                value={form.timeline}
+                options={TIMELINES}
+                onChange={(val) => setForm((f) => ({ ...f, timeline: val }))}
+              />
+            </div>
+
+            <div className="field-group">
+              <label className="field-label" htmlFor="brief-message">Project brief</label>
+              <textarea
+                id="brief-message"
+                name="message"
+                rows={5}
+                value={form.message}
+                aria-invalid={errors.message ? "true" : undefined}
+                aria-describedby={errors.message ? "brief-message-error" : undefined}
+                className={`field-input field-textarea${errors.message ? " is-error" : ""}`}
+                placeholder="Describe plot size, number of floors, atmosphere, or renovation goals."
+                onChange={(event) => {
+                  setForm((f) => ({ ...f, message: event.target.value }));
+                  if (errors.message) setErrors((e) => ({ ...e, message: "" }));
+                }}
+              />
+              {errors.message && (
+                <p id="brief-message-error" className="field-error" role="alert">
+                  {errors.message}
+                </p>
+              )}
+            </div>
+
+            <button type="submit" className="btn btn-primary btn-full">
+              <Send size={16} aria-hidden="true" />
+              <span>Prepare project brief</span>
+            </button>
+
+            {status && (
+              <div
+                role="status"
+                className={`status-banner is-${status.type}`}
+              >
+                {status.type === "success" ? (
+                  <CheckCircle2 size={18} aria-hidden="true" />
+                ) : (
+                  <AlertCircle size={18} aria-hidden="true" />
+                )}
+                <p>{status.message}</p>
+              </div>
+            )}
+          </form>
         </div>
-        <label className="mt-4 block space-y-2 text-sm text-slate-300">
-          Email
-          <input className="w-full rounded-2xl border border-slate-300/20 bg-transparent px-4 py-3 text-slate-900 dark:border-white/20 dark:text-white focus:border-blue-400 focus:outline-none" />
-        </label>
-        <label className="mt-4 block space-y-2 text-sm text-slate-300">
-          Project Vision
-          <textarea
-            rows={5}
-            className="w-full rounded-2xl border border-slate-300/20 bg-transparent px-4 py-3 text-slate-900 dark:border-white/20 dark:text-white focus:border-blue-400 focus:outline-none"
-          />
-        </label>
-        <button
-          type="button"
-          className="mt-6 w-full rounded-full bg-gradient-to-r from-blue-500 via-indigo-500 to-purple-500 px-6 py-4 text-sm font-semibold text-white shadow-lg shadow-blue-500/30 transition hover:scale-[1.01]"
-        >
-          Send Message
-        </button>
-      </motion.form>
-    </div>
+      </section>
+    </SiteShell>
   );
 }
