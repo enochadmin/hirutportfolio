@@ -1,4 +1,10 @@
 export { default as portraitImage } from "./portrait.jpg";
+export { default as g2HeroTwilight } from "./g2_hero_twilight.jpg";
+export { default as g2FrontElevation } from "./g2_front_elevation.jpg";
+export { default as g2TerraceLounge } from "./g2_terrace_lounge.jpg";
+export { default as g2ThreeQuarter } from "./g2_three_quarter.jpg";
+export { default as g2AerialCorner } from "./g2_aerial_corner.jpg";
+export { default as mixedUseDusk } from "./mixed_use_dusk.jpg";
 export { default as image1 } from "./image1.jpg";
 export { default as image2 } from "./image2.jpg";
 export { default as image3 } from "./image3.jpg";
@@ -25,7 +31,3 @@ export { default as image23 } from "./image23.jpg";
 export { default as image24 } from "./image24.jpg";
 export { default as image25 } from "./image25.jpg";
 export { default as image26 } from "./image26.jpg";
-
-
-
-

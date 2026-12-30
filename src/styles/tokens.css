@@ -149,6 +149,34 @@
   --duration-slow: 480ms;
   --duration-marquee: 32s;
   --duration-orbit: 22s;
+  --duration-wave: 3.4s;
+
+  /* G+2 architectural model & blueprint palette */
+  --g2-stucco: #f4f2ee;
+  --g2-stucco-shade: #dedad2;
+  --g2-stucco-side: #cbc6bc;
+  --g2-stone: #3d4146;
+  --g2-stone-deep: #292d31;
+  --g2-timber: #a97648;
+  --g2-timber-line: #7d532e;
+  --g2-mullion: #1c1f22;
+  --g2-glass: rgba(114, 152, 176, 0.42);
+  --g2-glass-glow: rgba(240, 194, 128, 0.46);
+  --g2-led: #f8dca0;
+  --g2-led-glow: rgba(248, 220, 160, 0.55);
+  --g2-turf: #4f6f4c;
+  --g2-paver: #c9c4bc;
+  --g2-width: clamp(11.5rem, 23vw, 15rem);
+  --g2-depth: clamp(8.5rem, 17vw, 11.2rem);
+  --g2-floor-h: 2.3rem;
+  --blueprint-bg: #10243a;
+  --blueprint-grid: rgba(182, 218, 250, 0.14);
+  --blueprint-ink: #b9ddfa;
+  --blueprint-accent: #e6f2fc;
+  --icube-stage-size: 13.5rem;
+  --wave-depth-step: 4px;
+  --callout-width: 11.25rem;
+  --shine-gradient: linear-gradient(115deg, transparent 20%, rgba(255, 255, 255, 0.28) 50%, transparent 80%);
 
   /* Stacking layers */
   --z-base: 1;
@@ -266,4 +294,15 @@
   --shadow-card: 0 14px 36px rgba(0, 0, 0, 0.34), 0 2px 8px rgba(0, 0, 0, 0.2);
   --shadow-elevated: 0 28px 72px rgba(0, 0, 0, 0.5), 0 6px 20px rgba(0, 0, 0, 0.26);
   --plate-filter: saturate(0.95) contrast(1.04) brightness(0.94);
+
+  /* Dark mode adjustments for G+2 model & blueprint */
+  --g2-stucco: #e4e0d8;
+  --g2-stucco-shade: #bab5ac;
+  --g2-stucco-side: #969188;
+  --g2-paver: #42464b;
+  --g2-turf: #344d35;
+  --blueprint-bg: #0b1828;
+  --blueprint-grid: rgba(154, 202, 245, 0.14);
+  --blueprint-ink: #9ed0fa;
+  --blueprint-accent: #e3f1fd;
 }

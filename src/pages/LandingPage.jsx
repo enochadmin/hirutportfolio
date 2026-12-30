@@ -7,16 +7,25 @@ import {
   useSpring,
   useTransform,
 } from "framer-motion";
-import { ArrowDown, ArrowRight, ArrowUpRight, Compass, MoveRight } from "lucide-react";
+import {
+  ArrowDown,
+  ArrowLeft,
+  ArrowRight,
+  ArrowUpRight,
+  Compass,
+  MoveRight,
+} from "lucide-react";
 import SiteShell from "../components/SiteShell";
 import KineticMarquee from "../components/KineticMarquee";
 import ArchitecturalModel3D from "../components/ArchitecturalModel3D";
 import GalleryModes from "../components/GalleryModes";
 import LightboxModal from "../components/LightboxModal";
 import WordReveal from "../components/WordReveal";
+import InteractiveCube3D from "../components/InteractiveCube3D";
+import { HHLogoWave } from "../components/BrandLogoHH";
 import useProjects from "../lib/useProjects";
 import { GALLERY_STUDIES, PROCESS_STAGES } from "../data/projects";
-import { portraitImage } from "../assets/images";
+import { g2HeroTwilight, portraitImage } from "../assets/images";
 
 const phone = process.env.REACT_APP_CONTACT_PHONE || "+251920938535";
 const tel = phone.replace(/[^+\d]/g, "");
@@ -24,7 +33,7 @@ const tel = phone.replace(/[^+\d]/g, "");
 const PAGE_SECTIONS = [
   { id: "overview", label: "Overview" },
   { id: "work", label: "Selected" },
-  { id: "spatial", label: "3D View" },
+  { id: "spatial", label: "G+2 3D" },
   { id: "gallery", label: "Galleries" },
   { id: "approach", label: "Approach" },
   { id: "contact", label: "Contact" },
@@ -45,20 +54,30 @@ function useIsDesktopRail() {
 }
 
 function HeroAperture({ project }) {
-  const ref = useRef(null);
+  const wrapRef = useRef(null);
   const reduceMotion = useReducedMotion();
+  const [zoomLabel, setZoomLabel] = useState("1.00");
+
   const { scrollYProgress } = useScroll({
-    target: ref,
-    offset: ["start 92%", "end 35%"],
+    target: wrapRef,
+    offset: ["start 88%", "end 25%"],
   });
-  const smooth = useSpring(scrollYProgress, { stiffness: 95, damping: 24, mass: 0.35 });
-  const rotateX = useTransform(smooth, [0, 0.55, 1], [18, 0, -4]);
-  const scale = useTransform(smooth, [0, 0.55, 1], [0.89, 1, 0.985]);
-  const imgY = useTransform(smooth, [0, 1], ["-6%", "6%"]);
-  const imgScale = useTransform(smooth, [0, 0.6, 1], [1.14, 1.04, 1.08]);
+  const smooth = useSpring(scrollYProgress, { stiffness: 90, damping: 24, mass: 0.35 });
+  const rotateX = useTransform(smooth, [0, 0.38, 1], [14, 0, 0]);
+  const frameScale = useTransform(smooth, [0, 0.4, 1], [0.92, 1, 1.01]);
+  const imgScale = useTransform(smooth, [0, 1], [1.0, 1.62]);
+  const imgY = useTransform(smooth, [0, 1], ["0%", "-6%"]);
+  const cardOpacity = useTransform(smooth, [0, 0.55, 0.85], [1, 1, 0.88]);
+
+  useEffect(() => {
+    return scrollYProgress.on("change", (v) => {
+      const z = 1 + v * 0.62;
+      setZoomLabel(z.toFixed(2));
+    });
+  }, [scrollYProgress]);
 
   return (
-    <div ref={ref} className="hero-aperture-wrap">
+    <div ref={wrapRef} className="hero-aperture-wrap">
       <motion.div
         className="hero-aperture-frame"
         style={
@@ -66,22 +85,39 @@ function HeroAperture({ project }) {
             ? undefined
             : {
                 rotateX,
-                scale,
+                scale: frameScale,
                 transformPerspective: 1600,
-                transformOrigin: "50% 60%",
+                transformOrigin: "50% 55%",
               }
         }
       >
         <motion.img
-          src={project.images[0]}
-          alt={project.imageCaptions?.[0] || `${project.title} architectural visualization`}
+          src={g2HeroTwilight}
+          alt={project.imageCaptions?.[0] || "G+2 Modern Residence golden-hour architectural visualization"}
           fetchPriority="high"
-          style={reduceMotion ? undefined : { y: imgY, scale: imgScale }}
+          className="hero-zoom-img"
+          style={
+            reduceMotion
+              ? undefined
+              : {
+                  scale: imgScale,
+                  y: imgY,
+                  transformOrigin: "56% 44%",
+                }
+          }
         />
         <div className="hero-aperture-scrim" aria-hidden="true" />
-        <div className="hero-plate-card">
+
+        <span className="hero-zoom-badge mono-tag" aria-hidden="true">
+          DETAIL ZOOM {zoomLabel}X
+        </span>
+
+        <motion.div
+          className="hero-plate-card"
+          style={reduceMotion ? undefined : { opacity: cardOpacity }}
+        >
           <div className="hero-plate-meta">
-            <span className="mono-tag">{project.code} / FEATURED STUDY</span>
+            <span className="mono-tag">{project.code} / FEATURED RESIDENCE</span>
             <strong className="hero-plate-title">{project.title}</strong>
             <span className="hero-plate-sub">{project.scale} / {project.typology}</span>
           </div>
@@ -92,9 +128,10 @@ function HeroAperture({ project }) {
           >
             <ArrowUpRight size={20} aria-hidden="true" />
           </Link>
-        </div>
+        </motion.div>
+
         <span className="hero-vertical-axis mono-tag" aria-hidden="true">
-          FORM / LIGHT / STRUCTURE / SITE
+          SCROLL TO ZOOM INTO DETAIL
         </span>
       </motion.div>
     </div>
@@ -105,6 +142,9 @@ function HorizontalProjectRail({ projects }) {
   const trackRef = useRef(null);
   const reduceMotion = useReducedMotion();
   const isDesktop = useIsDesktopRail();
+  const [activeIdx, setActiveIdx] = useState(0);
+  const [manualOffset, setManualOffset] = useState(null);
+
   const { scrollYProgress } = useScroll({
     target: trackRef,
     offset: ["start start", "end end"],
@@ -115,19 +155,23 @@ function HorizontalProjectRail({ projects }) {
     mass: 0.4,
   });
 
-  const maxShiftPct = Math.max(0, (projects.length - 1) * 14.5);
-  const x = useTransform(smoothProgress, [0, 1], ["0%", `-${maxShiftPct}%`]);
-  const [activeNum, setActiveNum] = useState(1);
+  const maxStep = Math.max(1, projects.length - 1);
+  const maxShiftPct = maxStep * 15;
+  const scrollX = useTransform(smoothProgress, [0, 1], ["0%", `-${maxShiftPct}%`]);
 
   useEffect(() => {
     return scrollYProgress.on("change", (val) => {
-      const idx = Math.min(
-        projects.length,
-        Math.max(1, Math.round(val * (projects.length - 1)) + 1)
-      );
-      setActiveNum(idx);
+      setManualOffset(null);
+      const idx = Math.min(maxStep, Math.max(0, Math.round(val * maxStep)));
+      setActiveIdx(idx);
     });
-  }, [scrollYProgress, projects.length]);
+  }, [scrollYProgress, maxStep]);
+
+  const jumpToPlate = (nextIdx) => {
+    const clamped = (nextIdx + projects.length) % projects.length;
+    setActiveIdx(clamped);
+    setManualOffset(`-${clamped * 15}%`);
+  };
 
   const usePinnedRail = isDesktop && !reduceMotion;
 
@@ -149,8 +193,8 @@ function HorizontalProjectRail({ projects }) {
           <div className="exhibition-header-side">
             <p className="body-copy">
               {usePinnedRail
-                ? "Scroll vertically to glide horizontally through six curated studies."
-                : "Six curated architectural, interior, and public-realm studies."}
+                ? "Scroll down or step through plates to travel the curved gallery wall. Hover any frame to pull it into focus."
+                : "Swipe through curated studies and tap any plate to inspect it in full."}
             </p>
             <Link to="/portfolio" className="inline-arrow-link">
               <span>View full archive</span>
@@ -161,60 +205,104 @@ function HorizontalProjectRail({ projects }) {
 
         <div className="exhibition-viewport">
           <motion.div
-            className="exhibition-track"
-            style={usePinnedRail ? { x } : undefined}
+            className="exhibition-track exhibition-arc-track"
+            style={
+              usePinnedRail
+                ? manualOffset !== null
+                  ? { x: manualOffset }
+                  : { x: scrollX }
+                : undefined
+            }
           >
-            {projects.map((project, index) => (
-              <Link
-                key={project.slug}
-                to={`/portfolio/${project.slug}`}
-                className={`exhibit-card${index % 2 === 1 ? " is-offset" : ""}`}
-              >
-                <div className="exhibit-media">
-                  <img
-                    src={project.images[0]}
-                    alt={`${project.title} architectural render`}
-                    loading="lazy"
-                  />
-                  <span className="exhibit-badge mono-tag">
-                    {String(index + 1).padStart(2, "0")} / {project.category}
-                  </span>
-                  <span className="exhibit-open" aria-hidden="true">
-                    <ArrowUpRight size={18} />
-                  </span>
-                </div>
-                <div className="exhibit-body">
-                  <div className="exhibit-meta-row">
-                    <span className="mono-tag">{project.code}</span>
-                    <span className="mono-tag">{project.scale}</span>
-                  </div>
-                  <h3>{project.title}</h3>
-                  <p>{project.description}</p>
-                  <div className="exhibit-foot">
-                    <span className="mono-tag">{project.images.length} plates</span>
-                    <span className="exhibit-cta">
-                      Open study <ArrowRight size={14} aria-hidden="true" />
+            {projects.map((project, index) => {
+              const dist = index - activeIdx;
+              const isCentered = index === activeIdx;
+              return (
+                <Link
+                  key={project.slug}
+                  to={`/portfolio/${project.slug}`}
+                  className={`exhibit-card exhibit-arc-card${isCentered ? " is-active-plate" : ""}`}
+                  style={
+                    usePinnedRail
+                      ? {
+                          "--plate-dist": Math.max(-2, Math.min(2, dist)),
+                        }
+                      : undefined
+                  }
+                >
+                  <div className="exhibit-media">
+                    <img
+                      src={project.images[0]}
+                      alt={`${project.title} architectural render`}
+                      loading="lazy"
+                    />
+                    <span className="exhibit-shine" aria-hidden="true" />
+                    <span className="exhibit-reticle tl" aria-hidden="true" />
+                    <span className="exhibit-reticle br" aria-hidden="true" />
+                    <span className="exhibit-badge mono-tag">
+                      {String(index + 1).padStart(2, "0")} / {project.category}
+                    </span>
+                    <span className="exhibit-open" aria-hidden="true">
+                      <ArrowUpRight size={18} />
                     </span>
                   </div>
-                </div>
-              </Link>
-            ))}
+                  <div className="exhibit-body">
+                    <div className="exhibit-meta-row">
+                      <span className="mono-tag">{project.code}</span>
+                      <span className="mono-tag">{project.scale}</span>
+                    </div>
+                    <h3>{project.title}</h3>
+                    <p>{project.description}</p>
+                    <div className="exhibit-foot">
+                      <span className="mono-tag">{project.images.length} plates</span>
+                      <span className="exhibit-cta">
+                        Open study <ArrowRight size={14} aria-hidden="true" />
+                      </span>
+                    </div>
+                  </div>
+                </Link>
+              );
+            })}
           </motion.div>
         </div>
 
         <div className="exhibition-footer">
-          <span className="exhibition-counter mono-tag">
-            PLATE {String(activeNum).padStart(2, "0")} / {String(projects.length).padStart(2, "0")}
-          </span>
-          <div className="exhibition-progress-track" aria-hidden="true">
-            <motion.div
-              className="exhibition-progress-fill"
-              style={usePinnedRail ? { scaleX: smoothProgress } : { scaleX: 1 }}
-            />
+          <div className="exhibition-step-controls">
+            <button
+              type="button"
+              className="icon-btn"
+              aria-label="Previous exhibition plate"
+              onClick={() => jumpToPlate(activeIdx - 1)}
+            >
+              <ArrowLeft size={16} aria-hidden="true" />
+            </button>
+            <button
+              type="button"
+              className="icon-btn"
+              aria-label="Next exhibition plate"
+              onClick={() => jumpToPlate(activeIdx + 1)}
+            >
+              <ArrowRight size={16} aria-hidden="true" />
+            </button>
           </div>
-          <Link to="/portfolio" className="btn btn-secondary btn-sm">
-            Explore archive
-          </Link>
+
+          <div className="exhibition-scrubber" role="tablist" aria-label="Jump to exhibition plate">
+            {projects.map((p, idx) => (
+              <button
+                key={p.slug}
+                type="button"
+                role="tab"
+                aria-selected={idx === activeIdx}
+                aria-label={`Focus ${p.title}`}
+                className={`exhibit-dot${idx === activeIdx ? " is-selected" : ""}`}
+                onClick={() => jumpToPlate(idx)}
+              />
+            ))}
+          </div>
+
+          <span className="exhibition-counter mono-tag">
+            PLATE {String(activeIdx + 1).padStart(2, "0")} / {String(projects.length).padStart(2, "0")}
+          </span>
         </div>
       </div>
     </section>
@@ -229,7 +317,7 @@ export default function LandingPage() {
 
   return (
     <SiteShell sections={PAGE_SECTIONS}>
-      {/* Band 1: Full-Bleed Architectural Hero with 3D Aperture Curtain */}
+      {/* Band 1: Full-Bleed Architectural Hero with 3D Wave HH Logo, Interactive Prism, and Scroll Zoom */}
       <section id="overview" className="hero-band" aria-labelledby="hero-title">
         <div className="hero-grid-bg" aria-hidden="true" />
 
@@ -241,9 +329,6 @@ export default function LandingPage() {
           <span className="mono-tag hero-topline-mid">
             Residential, Sacred, Interiors, Landscape
           </span>
-          <span className="mono-tag">
-            {String(projects.length).padStart(2, "0")} Selected Studies
-          </span>
         </div>
 
         <div className="hero-headline-row">
@@ -253,23 +338,17 @@ export default function LandingPage() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.72, ease: [0.22, 1, 0.36, 1] }}
           >
-            <p className="eyebrow">Architectural monograph</p>
+            <div className="hero-brand-wave-row">
+              <HHLogoWave size="md" />
+              <p className="eyebrow">Architectural monograph</p>
+            </div>
             <h1 id="hero-title" className="hero-title">
-              Spaces shaped around <em>light</em> and place.
+              Where every Design has a <em>breath of Life</em>
             </h1>
           </motion.div>
 
           <div className="hero-side-col">
-            <div className="hero-wire-cube-wrap" aria-hidden="true">
-              <div className={`hero-wire-cube${reduceMotion ? "" : " is-spinning"}`}>
-                <span className="cube-face f-front" />
-                <span className="cube-face f-back" />
-                <span className="cube-face f-right" />
-                <span className="cube-face f-left" />
-                <span className="cube-face f-top" />
-                <span className="cube-face f-bottom" />
-              </div>
-            </div>
+            <InteractiveCube3D />
             <p className="hero-lead">
               Designing homes, places of worship, commercial interiors, and public courtyards
               with calm structural clarity and lasting warmth.
@@ -279,10 +358,10 @@ export default function LandingPage() {
                 <span>Explore work</span>
                 <ArrowDown size={16} aria-hidden="true" />
               </a>
-              <Link to="/studio" className="btn btn-secondary">
-                <span>Open 3D studio</span>
+              <a href="#spatial" className="btn btn-secondary">
+                <span>Inspect G+2 in 3D</span>
                 <ArrowUpRight size={16} aria-hidden="true" />
-              </Link>
+              </a>
             </div>
           </div>
         </div>
@@ -293,17 +372,17 @@ export default function LandingPage() {
       {/* Band 2: Dual Counter-Scrolling Kinetic Words */}
       <KineticMarquee />
 
-      {/* Band 3: Pinned Horizontal-Scroll Architectural Exhibition */}
+      {/* Band 3: Creative 3D Arc Horizontal Exhibition Rail */}
       <HorizontalProjectRail projects={projects} />
 
-      {/* Band 4: Interactive 3D Isometric Architectural Pavilion */}
-      <section id="spatial" className="spatial-band" aria-label="Interactive 3D architectural study">
+      {/* Band 4: Interactive 3D G+2 Modern Residence with Callouts & Wireframe */}
+      <section id="spatial" className="spatial-band" aria-label="Interactive 3D G+2 Residence study">
         <div className="section-container">
           <ArchitecturalModel3D />
         </div>
       </section>
 
-      {/* Band 5: Multi-Mode Architectural Galleries (Parallax / 3D Contact Sheet / Spatial Deck) */}
+      {/* Band 5: Multi-Mode Architectural Galleries */}
       <section id="gallery" className="gallery-band" aria-labelledby="gallery-title">
         <div className="section-container">
           <div className="section-header-split">

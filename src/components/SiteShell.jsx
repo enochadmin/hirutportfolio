@@ -3,6 +3,7 @@ import { Link, NavLink, useLocation } from "react-router-dom";
 import { AnimatePresence, motion, useReducedMotion, useScroll, useSpring } from "framer-motion";
 import { ArrowUpRight, Menu, Moon, Sun, X } from "lucide-react";
 import { useTheme } from "../lib/theme";
+import { HHLogoSvg } from "./BrandLogoHH";
 
 const NAV_LINKS = [
   { to: "/portfolio", label: "Work" },
@@ -40,7 +41,6 @@ export default function SiteShell({ children, sections = null }) {
 
   useEffect(() => {
     if (!sections || !sections.length) return undefined;
-    const observers = [];
     const onScroll = () => {
       const mid = window.innerHeight * 0.42;
       let current = sections[0].id;
@@ -54,10 +54,7 @@ export default function SiteShell({ children, sections = null }) {
     };
     window.addEventListener("scroll", onScroll, { passive: true });
     onScroll();
-    return () => {
-      window.removeEventListener("scroll", onScroll);
-      observers.forEach((o) => o.disconnect());
-    };
+    return () => window.removeEventListener("scroll", onScroll);
   }, [sections]);
 
   useEffect(() => {
@@ -83,7 +80,9 @@ export default function SiteShell({ children, sections = null }) {
       <header className="site-header">
         <div className="site-header-inner">
           <Link to="/" className="brand-mark" aria-label="Hirut Habtewold Architecture home">
-            <span className="brand-monogram" aria-hidden="true">HH</span>
+            <span className="brand-monogram" aria-hidden="true">
+              <HHLogoSvg className="brand-hh-svg" />
+            </span>
             <span className="brand-copy">
               <strong>Hirut Habtewold</strong>
               <span className="brand-sub">Architecture</span>
@@ -237,7 +236,9 @@ export default function SiteShell({ children, sections = null }) {
           <div className="footer-top">
             <div className="footer-brand">
               <Link to="/" className="brand-mark brand-mark-inverse">
-                <span className="brand-monogram" aria-hidden="true">HH</span>
+                <span className="brand-monogram" aria-hidden="true">
+                  <HHLogoSvg className="brand-hh-svg" />
+                </span>
                 <span className="brand-copy">
                   <strong>Hirut Habtewold</strong>
                   <span className="brand-sub">Architecture</span>
@@ -263,9 +264,9 @@ export default function SiteShell({ children, sections = null }) {
             <div className="footer-col">
               <p className="mono-tag footer-heading">Selected Typologies</p>
               <ul className="footer-list">
+                <li><Link to="/portfolio/g-plus-2-apartment">G+2 Modern Residence</Link></li>
                 <li><Link to="/portfolio/g-plus-4-condominium">G+4 Mixed-Use &amp; Hotel</Link></li>
                 <li><Link to="/portfolio/church-design">Orthodox Church Design</Link></li>
-                <li><Link to="/portfolio/g-plus-2-apartment">G+2 Modern Residences</Link></li>
                 <li><Link to="/portfolio/lounge-interior">Hospitality Interiors</Link></li>
               </ul>
             </div>

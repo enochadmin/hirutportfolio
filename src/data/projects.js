@@ -1,4 +1,5 @@
 import {
+  g2HeroTwilight, g2FrontElevation, g2TerraceLounge, g2ThreeQuarter, g2AerialCorner, mixedUseDusk,
   image1, image2, image3, image4, image5, image6, image7, image8, image9, image10,
   image11, image12, image13, image14, image15, image16, image17, image18, image19, image20,
   image21, image23, image24, image25, image26,
@@ -6,9 +7,9 @@ import {
 
 export const PROJECT_CATEGORIES = [
   "All",
+  "Residential",
   "Mixed-Use",
   "Sacred",
-  "Residential",
   "Interiors",
   "Landscape",
 ];
@@ -16,6 +17,35 @@ export const PROJECT_CATEGORIES = [
 const projects = [
   {
     code: "PRJ-01",
+    title: "G+2 Modern Residence",
+    slug: "g-plus-2-apartment",
+    category: "Residential",
+    typology: "Contemporary G+2 family residence",
+    scale: "G+2",
+    status: "Featured Study",
+    elevation: "10.8m",
+    description:
+      "A crisp three-level residence pairing a double-height black-mullioned curtain wall, cantilevered white balcony frames, intersecting LED soffit lights, and a rooftop lounge terrace.",
+    narrative:
+      "Conceived around natural daylight and evening warmth, the front volume balances a tall glazed stairwell and living bay against deeply recessed cantilevered balconies. Linear LED tracks trace the soffits while horizontal timber slats ground the entry threshold alongside a vertical dark stone spine.",
+    materials: ["White architectural stucco", "Black-mullioned curtain wall", "Timber slat cladding", "Split-face stone spine", "Glass rooftop parapet"],
+    images: [g2HeroTwilight, g2FrontElevation, g2ThreeQuarter, g2AerialCorner, g2TerraceLounge, image25, image3, image24, image6, image2, image26],
+    imageCaptions: [
+      "Golden-hour three-quarter perspective with warm reflections across the double-height glazing",
+      "Daylight front elevation showing cantilevered balcony frames, LED soffit grids, and bollard courtyard",
+      "Elevated street-angle view revealing the vertical living volume and rooftop glass guards",
+      "Aerial corner study detailing the stone feature spine, rear stair entry, and penthouse bulkhead",
+      "Twilight rooftop terrace lounge featuring a backlit vertical green wall and curved seating",
+      "Companion daylight G+2 study with circular stairwell openings and cantilevered pergola",
+      "Twilight facade variation contrasting dark slate bands with warm interior lighting",
+      "Side-elevation massing study exploring rhythmic corner glazing",
+      "Contemporary corner villa with vertical brise-soleil screen and planted balconies",
+      "Timber gable variant featuring curved glass guardrails and stone columns",
+      "Curved-corner apartment block topped by a waffle timber roof canopy",
+    ],
+  },
+  {
+    code: "PRJ-02",
     title: "G+4 Mixed-Use & Hotel",
     slug: "g-plus-4-condominium",
     category: "Mixed-Use",
@@ -24,19 +54,20 @@ const projects = [
     status: "Visualization",
     elevation: "18.4m",
     description:
-      "Multi-storey corner buildings combining ground-floor retail activity, recessed balconies, double-height glazed stairwells, and warm timber louver screens.",
+      "Multi-storey corner buildings uniting double-height commercial podiums, dark slate cantilevered upper residences, recessed balconies, and warm evening illumination.",
     narrative:
-      "Designed to hold the urban corner with calm vertical rhythm, the primary facade wraps recessed balcony bays inside illuminated white frames. Dark timber louvers soften the afternoon glare while retail glazing opens directly to the street.",
-    materials: ["Architectural plaster", "Double-glazed curtain wall", "Timber louvers", "Stone plinth"],
-    images: [image20, image5, image8],
+      "Designed to hold the urban corner with calm vertical rhythm, the upper stone-clad residential block cantilevers above a bright white retail podium. Deeply recessed loggias soften afternoon glare while corner glazing connects street activity directly to interior life.",
+    materials: ["Honed dark slate panels", "White architectural podium", "Double-glazed curtain wall", "Timber louvers"],
+    images: [mixedUseDusk, image20, image5, image8],
     imageCaptions: [
-      "Dusk three-quarter view highlighting the glazed corner atrium and retail arcade",
+      "Dusk corner study pairing dark slate residential massing over a white double-height commercial base",
+      "Alternate twilight corner elevation highlighting backlit frames and glazed stairwell atrium",
       "Front elevation study for the boutique hotel massing with planted terrace guards",
       "G+5 urban apartment variant framed in charcoal horizontal cladding",
     ],
   },
   {
-    code: "PRJ-02",
+    code: "PRJ-03",
     title: "Orthodox Church Design",
     slug: "church-design",
     category: "Sacred",
@@ -55,30 +86,6 @@ const projects = [
       "Symmetrical front elevation anchored by triple arched entry portals",
       "Longitudinal side elevation tracing the sweeping parapet line",
       "Twilight lighting study exploring silhouette and shadowed archways",
-    ],
-  },
-  {
-    code: "PRJ-03",
-    title: "G+2 Modern Residences",
-    slug: "g-plus-2-apartment",
-    category: "Residential",
-    typology: "Family villas and low-rise apartments",
-    scale: "G+2",
-    status: "Design Series",
-    elevation: "10.6m",
-    description:
-      "A collection of low-rise residential concepts pairing cantilevered concrete slabs, textured stone spines, timber pergolas, and deep shaded balconies.",
-    narrative:
-      "Across multiple urban and suburban plots, these residential studies test how massing, outdoor terraces, and circular clerestory openings create privacy without closing a home off from daylight and street trees.",
-    materials: ["Split-face stone cladding", "Board-formed concrete", "Hardwood pergola rafters", "Tempered glass rails"],
-    images: [image25, image3, image24, image6, image2, image26],
-    imageCaptions: [
-      "Daylight street view with cantilevered pergola and circular stairwell openings",
-      "Dusk residence facade contrasting dark slate bands with warm interior glow",
-      "Side-elevation massing study showing rhythmic corner glazing",
-      "Contemporary corner villa with vertical brise-soleil screen and planted balconies",
-      "Timber gable variant featuring curved glass guardrails and stone columns",
-      "Curved-corner apartment block topped by a waffle timber roof canopy",
     ],
   },
   {
@@ -150,18 +157,18 @@ const projects = [
 ];
 
 export const GALLERY_STUDIES = [
-  { id: "gs-01", image: image20, title: "Corner Glass Atrium", projectSlug: "g-plus-4-condominium", tag: "Dusk Study", code: "G-01" },
-  { id: "gs-02", image: image1, title: "Stepped Sanctuary Plinth", projectSlug: "church-design", tag: "Sacred Massing", code: "G-02" },
-  { id: "gs-03", image: image4, title: "Geometric Arch Courtyard", projectSlug: "landscape-and-murals", tag: "Landscape", code: "G-03" },
-  { id: "gs-04", image: image25, title: "Cantilever Pergola House", projectSlug: "g-plus-2-apartment", tag: "Daylight Study", code: "G-04" },
-  { id: "gs-05", image: image10, title: "Linear Light Lounge", projectSlug: "lounge-interior", tag: "Interior", code: "G-05" },
-  { id: "gs-06", image: image14, title: "Island Circulation Plan", projectSlug: "retail-boutique", tag: "Top-Down Plan", code: "G-06" },
-  { id: "gs-07", image: image3, title: "Twilight Villa Frame", projectSlug: "g-plus-2-apartment", tag: "Night Render", code: "G-07" },
-  { id: "gs-08", image: image19, title: "Longitudinal Elevation", projectSlug: "church-design", tag: "Elevation", code: "G-08" },
-  { id: "gs-09", image: image6, title: "Brise-Soleil Corner", projectSlug: "g-plus-2-apartment", tag: "Facade Detail", code: "G-09" },
-  { id: "gs-10", image: image15, title: "Warm Timber Storefront", projectSlug: "retail-boutique", tag: "Retail", code: "G-10" },
-  { id: "gs-11", image: image8, title: "G+5 Urban Block", projectSlug: "g-plus-4-condominium", tag: "Residential Tower", code: "G-11" },
-  { id: "gs-12", image: image26, title: "Curved Balcony Villa", projectSlug: "g-plus-2-apartment", tag: "Massing", code: "G-12" },
+  { id: "gs-01", image: g2HeroTwilight, title: "Twilight G+2 Residence", projectSlug: "g-plus-2-apartment", tag: "Hero Study", code: "G-01" },
+  { id: "gs-02", image: mixedUseDusk, title: "Slate Corner Mixed-Use", projectSlug: "g-plus-4-condominium", tag: "Dusk Massing", code: "G-02" },
+  { id: "gs-03", image: g2TerraceLounge, title: "Rooftop Terrace Lounge", projectSlug: "g-plus-2-apartment", tag: "Outdoor Living", code: "G-03" },
+  { id: "gs-04", image: image1, title: "Stepped Sanctuary Plinth", projectSlug: "church-design", tag: "Sacred Massing", code: "G-04" },
+  { id: "gs-05", image: image4, title: "Geometric Arch Courtyard", projectSlug: "landscape-and-murals", tag: "Landscape", code: "G-05" },
+  { id: "gs-06", image: g2FrontElevation, title: "Double-Height Elevation", projectSlug: "g-plus-2-apartment", tag: "Elevation", code: "G-06" },
+  { id: "gs-07", image: image10, title: "Linear Light Lounge", projectSlug: "lounge-interior", tag: "Interior", code: "G-07" },
+  { id: "gs-08", image: image14, title: "Island Circulation Plan", projectSlug: "retail-boutique", tag: "Top-Down Plan", code: "G-08" },
+  { id: "gs-09", image: g2AerialCorner, title: "Aerial Corner Study", projectSlug: "g-plus-2-apartment", tag: "Axonometric", code: "G-09" },
+  { id: "gs-10", image: image19, title: "Longitudinal Elevation", projectSlug: "church-design", tag: "Elevation", code: "G-10" },
+  { id: "gs-11", image: image20, title: "Corner Glass Atrium", projectSlug: "g-plus-4-condominium", tag: "Dusk Study", code: "G-11" },
+  { id: "gs-12", image: image15, title: "Warm Timber Storefront", projectSlug: "retail-boutique", tag: "Retail", code: "G-12" },
 ];
 
 export const PROCESS_STAGES = [

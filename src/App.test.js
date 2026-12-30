@@ -29,7 +29,7 @@ test("renders redesigned architecture home page", () => {
   );
 
   expect(
-    screen.getByRole("heading", { name: /spaces shaped around light and place/i })
+    screen.getByRole("heading", { name: /where every design has a breath of life/i })
   ).toBeInTheDocument();
   expect(
     screen.getByRole("button", { name: /switch to (dark|light) mode/i })
